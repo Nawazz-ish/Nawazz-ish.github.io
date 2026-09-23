@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nawaz's Upstream Work</title>
+<meta name="description" content="Open-source contributions to Eclipse iceoryx2, LLVM libc++ and CCXT, with every pull request linked.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nawaz's Upstream Work">
+<meta property="og:description" content="Open-source contributions to Eclipse iceoryx2, LLVM libc++ and CCXT, with every pull request linked.">
+<meta property="og:url" content="https://nawazz-ish.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128256;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+html,body{margin:0}
+:root{color-scheme:light dark}
+img{max-width:100%}
+[hidden]{display:none!important}
+:root{
+  --ground:#F4F6F4; --surface:#FFFFFF; --ink:#16201C; --muted:#5B6863; --rule:#D8DED9;
+  --landed:#0D6B58; --landed-bg:#E1F0EB; --open:#955700; --open-bg:#F7ECD9;
+  --closed:#6B7571; --closed-bg:#E9ECEA; --link:#0D6B58;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1513; --surface:#151D1A; --ink:#E3E9E6; --muted:#8F9C97; --rule:#26312D;
+    --landed:#5CC9AE; --landed-bg:#15302A; --open:#E3A94F; --open-bg:#33281A;
+    --closed:#98A29E; --closed-bg:#222A27; --link:#5CC9AE;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1513; --surface:#151D1A; --ink:#E3E9E6; --muted:#8F9C97; --rule:#26312D;
+  --landed:#5CC9AE; --landed-bg:#15302A; --open:#E3A94F; --open-bg:#33281A;
+  --closed:#98A29E; --closed-bg:#222A27; --link:#5CC9AE;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans",system-ui,-apple-system,sans-serif;padding-inline:20px;padding-block:56px 72px}
+.wrap{max-width:780px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,2.75rem);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:600;line-height:1.2}
+h3{font-size:.8rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+p{margin:0}
+header{display:flex;flex-direction:column;gap:16px}
+.handle{font-size:.9rem;color:var(--muted)}
+.lede{max-width:62ch;font-size:1.075rem}
+.tally{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:16px;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+.tally b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;color:var(--ink);font-size:1.05rem;margin-right:6px;font-variant-numeric:tabular-nums}
+section{display:flex;flex-direction:column;gap:20px}
+.proj-head{display:flex;flex-direction:column;gap:6px}
+.proj-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--muted)}
+.proj-about{max-width:62ch;color:var(--muted)}
+.log{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--rule);border-radius:6px}
+.log li{display:grid;grid-template-columns:92px 76px 1fr auto;gap:4px 14px;align-items:baseline;padding:14px 16px}
+.log li+li{border-top:1px solid var(--rule)}
+.chip{justify-self:start;font:500 .72rem/1 "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;padding:5px 7px;border-radius:3px;white-space:nowrap}
+.chip.landed{color:var(--landed);background:var(--landed-bg)}
+.chip.open{color:var(--open);background:var(--open-bg)}
+.chip.closed{color:var(--closed);background:var(--closed-bg)}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.9rem;font-variant-numeric:tabular-nums}
+.title{font-weight:500}
+.date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{grid-column:3 / 5;font-size:.9rem;color:var(--muted);max-width:62ch}
+.tag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em;color:var(--muted)}
+.also{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.also li{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:.95rem;max-width:66ch}
+.also li::before{content:"";width:6px;height:6px;margin-top:.62em;border-radius:50%;background:var(--rule)}
+.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:120px 1fr;gap:10px 20px;font-size:.95rem}
+.timeline dt{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85rem;color:var(--muted);padding-top:1px}
+.timeline dd{margin:0}
+footer{font-size:.85rem;color:var(--muted);padding-top:20px;border-top:1px solid var(--rule)}
+@media (max-width:620px){
+  .log li{grid-template-columns:auto 1fr;gap:6px 10px}
+  .log li .chip{grid-column:1}
+  .log li .num{grid-column:2;justify-self:end}
+  .log li .title{grid-column:1 / -1}
+  .log li .date{grid-column:1 / -1;order:5}
+  .log li .note{grid-column:1 / -1}
+  .timeline{grid-template-columns:1fr;gap:2px}
+  .timeline dd{margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <p class="handle mono"><a href="https://github.com/Nawazz-ish">github.com/Nawazz-ish</a></p>
+  <h1>Nawaz's upstream work</h1>
+  <p class="lede">Contributions to three open-source projects: a Rust shared-memory IPC framework under the Eclipse Foundation, the C++ standard library that ships with LLVM, and a widely used crypto-exchange trading library. Every item links to the pull request or issue it describes.</p>
+  <div class="tally" aria-label="Summary">
+    <span><b>11</b>pull requests</span>
+    <span><b>7</b>landed</span>
+    <span><b>1</b>in review</span>
+    <span><b>3</b>projects</span>
+    <span><b>Rust · C++ · TypeScript</b></span>
+  </div>
+</header>
+
+<section aria-labelledby="iox">
+  <div class="proj-head">
+    <h2 id="iox"><a href="https://github.com/eclipse-iceoryx/iceoryx2">Eclipse iceoryx2</a></h2>
+    <div class="proj-meta"><span>Rust</span><span>zero-copy inter-process communication</span><span>Eclipse Foundation</span></div>
+  </div>
+  <p class="proj-about">Lock-free, zero-copy IPC middleware used in automotive and robotics, with C, C++ and Python bindings.</p>
+  <ul class="log">
+    <li>
+      <span class="chip landed">merged</span>
+      <a class="num" href="https://github.com/eclipse-iceoryx/iceoryx2/pull/1877">#1877</a>
+      <span class="title">Make service builder log origins lazy</span>
+      <span class="date">2026-08-04</span>
+      <p class="note">For <span class="tag">#1664</span>. The builder no longer formats its entire configuration into the origin of each log message. Revised after maintainer review and benchmarked on macOS and on bare-metal Linux (AWS m5.metal).</p>
+    </li>
+    <li>
+      <span class="chip landed">merged</span>
+      <a class="num" href="https://github.com/eclipse-iceoryx/iceoryx2/pull/1865">#1865</a>
+      <span class="title">Fix Listener wait method docstrings in the Python bindings</span>
+      <span class="date">2026-07-30</span>
+      <p class="note">Three docstrings documented a callback parameter the methods do not take.</p>
+    </li>
+    <li>
+      <span class="chip landed">merged</span>
+      <a class="num" href="https://github.com/eclipse-iceoryx/iceoryx2/pull/1861">#1861</a>
+      <span class="title">Fix the no_std build of the console logger on non-Linux platforms</span>
+      <span class="date">2026-07-29</span>
+      <p class="note">Closes <span class="tag">#1152</span>.</p>
+    </li>
+    <li>
+      <span class="chip landed">merged</span>
+      <a class="num" href="https://github.com/eclipse-iceoryx/iceoryx2/pull/1858">#1858</a>
+      <span class="title">Skip non-UTF-8 entries in Node::list() instead of panicking</span>
+      <span class="date">2026-07-29</span>
+      <p class="note">Closes <span class="tag">#1788</span>. One stray file in the node-monitoring directory could crash any process that listed nodes.</p>
+    </li>
+    <li>
+      <span class="chip landed">merged</span>
+      <a class="num" href="https://github.com/eclipse-iceoryx/iceoryx2/pull/1857">#1857</a>
+      <span class="title">WaitSet test that blocks after a consumed event with multiple listeners</span>
+      <span class="date">2026-07-29</span>
+      <p class="note">Regression test the maintainers asked for on <span class="tag">#1680</span>. Mutation-tested: removing the event drain makes all four variants fail.</p>
+    </li>
+    <li>
+      <span class="chip closed">closed</span>
+      <a class="num" href="https://github.com/eclipse-iceoryx/iceoryx2/pull/1859">#1859</a>
+      <span class="title">Use the originating function name as the log origin</span>
+      <span class="date">2026-08-07</span>
+      <p class="note">An alternative approach to <span class="tag">#1664</span>, closed with an explanation once #1877 was chosen.</p>
+    </li>
+    <li>
+      <span class="chip closed">closed</span>
+      <a class="num" href="https://github.com/eclipse-iceoryx/iceoryx2/pull/631">#631</a>
+      <span class="title">Replace the deprecated PanicInfo in the CLI tools</span>
+      <span class="date">2025-06-16</span>
+      <p class="note">First contribution, with a follow-up to <a href="https://github.com/eclipse-iceoryx/iceoryx2/pull/628">#628</a>. The change was approved but blocked by an Eclipse Contributor Agreement email mismatch, which is now fixed; every later PR passed the check.</p>
+    </li>
+  </ul>
+  <h3>Beyond pull requests</h3>
+  <ul class="also">
+    <li><span>Found that <a href="https://github.com/eclipse-iceoryx/iceoryx2/issues/1613">#1613</a>, <a href="https://github.com/eclipse-iceoryx/iceoryx2/issues/1620">#1620</a> and <a href="https://github.com/eclipse-iceoryx/iceoryx2/issues/1663">#1663</a> were already fixed but still open, with a reproduction for each. The maintainers closed all three.</span></li>
+    <li><span>Investigated <a href="https://github.com/eclipse-iceoryx/iceoryx2/issues/937">#937</a>, a shared-memory C++ vector. Prototyped the relocatable and allocator-backed designs side by side, showed that only one Rust type could be the layout target, and reported the findings. The maintainers parked the issue until C++ can express a relocatable pointer without undefined behaviour.</span></li>
+    <li><span>Invited to the project's monthly developer meetup to discuss logger design on <a href="https://github.com/eclipse-iceoryx/iceoryx2/issues/1664">#1664</a>.</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="llvm">
+  <div class="proj-head">
+    <h2 id="llvm"><a href="https://github.com/llvm/llvm-project/tree/main/libcxx">LLVM libc++</a></h2>
+    <div class="proj-meta"><span>C++</span><span>the C++ standard library</span><span>LLVM Project</span></div>
+  </div>
+  <p class="proj-about">The standard library that ships with Clang and on every Apple platform.</p>
+  <ul class="log">
+    <li>
+      <span class="chip open">in review</span>
+      <a class="num" href="https://github.com/llvm/llvm-project/pull/220481">#220481</a>
+      <span class="title">[libc++][ranges] LWG4121: <span class="mono">ranges::to</span> and associative containers</span>
+      <span class="date">2026-09-02</span>
+      <p class="note">Implements a defect resolution adopted by the C++ committee in June 2026: <span class="mono">ranges::to</span> now uses <span class="mono">emplace_hint</span> where it used <span class="mono">emplace(c.end(), x)</span>. The test was written to fail before the fix. CI surfaced a GCC 16 <span class="mono">-Wsign-compare</span> error that Clang doesn't report, which was reproduced locally and fixed. Buildkite passes 17 of 17 jobs across AArch64, ARM, AIX, Android and FreeBSD.</p>
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="ccxt">
+  <div class="proj-head">
+    <h2 id="ccxt"><a href="https://github.com/ccxt/ccxt">CCXT</a></h2>
+    <div class="proj-meta"><span>TypeScript</span><span>crypto exchange trading library</span><span>transpiled to Python, PHP, C#, Go, Java</span></div>
+  </div>
+  <p class="proj-about">A unified trading API for over a hundred cryptocurrency exchanges.</p>
+  <ul class="log">
+    <li>
+      <span class="chip landed">landed</span>
+      <a class="num" href="https://github.com/ccxt/ccxt/pull/30506">#30506</a>
+      <span class="title">Phemex: stop retrying too-many-orders rejections</span>
+      <span class="date">2026-09-18</span>
+      <p class="note">Merged into master through batch <a href="https://github.com/ccxt/ccxt/pull/30517">#30517</a>. Error codes 11031 and 11032 were mapped to a rate-limit error, which makes clients retry a request that will never succeed. They now map to <span class="mono">InvalidOrder</span>.</p>
+    </li>
+    <li>
+      <span class="chip landed">landed</span>
+      <a class="num" href="https://github.com/ccxt/ccxt/pull/30468">#30468</a>
+      <span class="title">Phemex: scale spot triggerPrice and raise OrderNotFound for missing spot orders</span>
+      <span class="date">2026-09-17</span>
+      <p class="note">Merged into master through batch <a href="https://github.com/ccxt/ccxt/pull/30489">#30489</a>. Spot trigger prices were read with the wrong price scale, and looking up a spot order that doesn't exist now raises <span class="mono">OrderNotFound</span>.</p>
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="when">
+  <h3 id="when">Timeline</h3>
+  <dl class="timeline">
+    <dt>Feb 2025</dt><dd>First contribution to iceoryx2.</dd>
+    <dt>Jul–Aug 2026</dt><dd>Five iceoryx2 pull requests merged within a week, plus issue triage and the C++ vector investigation.</dd>
+    <dt>Sep 2026</dt><dd>Moved into LLVM libc++ and CCXT.</dd>
+  </dl>
+</section>
+
+<footer>Status as of 23 September 2026. Pull requests shown as in review may change after that date.</footer>
+
+</div>
+
+</body>
+</html>
