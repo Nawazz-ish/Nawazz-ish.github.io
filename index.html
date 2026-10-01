@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nawaz's Upstream Work</title>
-<meta name="description" content="Open-source contributions to Eclipse iceoryx2, LLVM libc++ and CCXT, with every pull request linked.">
+<meta name="description" content="Open-source contributions to Eclipse iceoryx2, LLVM libc++, simdjson, crossbeam and CCXT, with every pull request linked.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nawaz's Upstream Work">
-<meta property="og:description" content="Open-source contributions to Eclipse iceoryx2, LLVM libc++ and CCXT, with every pull request linked.">
+<meta property="og:description" content="Open-source contributions to Eclipse iceoryx2, LLVM libc++, simdjson, crossbeam and CCXT, with every pull request linked.">
 <meta property="og:url" content="https://nawazz-ish.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128256;</text></svg>">
@@ -94,12 +94,12 @@ footer{font-size:.85rem;color:var(--muted);padding-top:20px;border-top:1px solid
 <header>
   <p class="handle mono"><a href="https://github.com/Nawazz-ish">github.com/Nawazz-ish</a></p>
   <h1>Nawaz's upstream work</h1>
-  <p class="lede">Contributions to three open-source projects: a Rust shared-memory IPC framework under the Eclipse Foundation, the C++ standard library that ships with LLVM, and a widely used crypto-exchange trading library. Every item links to the pull request or issue it describes.</p>
+  <p class="lede">Contributions to five open-source projects: a Rust shared-memory IPC framework under the Eclipse Foundation, the C++ standard library that ships with LLVM, a SIMD JSON parser, a Rust lock-free concurrency library, and a widely used crypto-exchange trading library. Every item links to the pull request or issue it describes.</p>
   <div class="tally" aria-label="Summary">
-    <span><b>11</b>pull requests</span>
-    <span><b>7</b>landed</span>
-    <span><b>1</b>in review</span>
-    <span><b>3</b>projects</span>
+    <span><b>13</b>pull requests</span>
+    <span><b>8</b>landed</span>
+    <span><b>2</b>in review</span>
+    <span><b>5</b>projects</span>
     <span><b>Rust · C++ · TypeScript</b></span>
   </div>
 </header>
@@ -181,7 +181,41 @@ footer{font-size:.85rem;color:var(--muted);padding-top:20px;border-top:1px solid
       <a class="num" href="https://github.com/llvm/llvm-project/pull/220481">#220481</a>
       <span class="title">[libc++][ranges] LWG4121: <span class="mono">ranges::to</span> and associative containers</span>
       <span class="date">2026-09-02</span>
-      <p class="note">Implements a defect resolution adopted by the C++ committee in June 2026: <span class="mono">ranges::to</span> now uses <span class="mono">emplace_hint</span> where it used <span class="mono">emplace(c.end(), x)</span>. The test was written to fail before the fix. CI surfaced a GCC 16 <span class="mono">-Wsign-compare</span> error that Clang doesn't report, which was reproduced locally and fixed. Buildkite passes 17 of 17 jobs across AArch64, ARM, AIX, Android and FreeBSD.</p>
+      <p class="note">Implements a defect resolution adopted by the C++ committee in June 2026: <span class="mono">ranges::to</span> now uses <span class="mono">emplace_hint</span> where it used <span class="mono">emplace(c.end(), x)</span>. The test was written to fail before the fix. CI surfaced a GCC 16 <span class="mono">-Wsign-compare</span> error that Clang doesn't report, which was reproduced locally and fixed. Review feedback from two libc++ contributors has been addressed.</p>
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="simdjson">
+  <div class="proj-head">
+    <h2 id="simdjson"><a href="https://github.com/simdjson/simdjson">simdjson</a></h2>
+    <div class="proj-meta"><span>C++</span><span>SIMD JSON parser</span></div>
+  </div>
+  <p class="proj-about">A JSON parser that uses SIMD instructions to parse gigabytes of JSON per second.</p>
+  <ul class="log">
+    <li>
+      <span class="chip landed">merged</span>
+      <a class="num" href="https://github.com/simdjson/simdjson/pull/2886">#2886</a>
+      <span class="title">Detect reentrant array access during iteration in development checks</span>
+      <span class="date">2026-09-29</span>
+      <p class="note">The array half of <span class="tag">#2314</span>. In development builds, calling <span class="mono">at()</span>, <span class="mono">count_elements()</span>, <span class="mono">is_empty()</span> or <span class="mono">reset()</span> on an array while a loop over it is running now returns an error instead of silently corrupting the loop. The PR documented an ASan use-after-scope that appears when the existing object pattern is applied to temporaries; the maintainer then fixed the same problem on the object side in <a href="https://github.com/simdjson/simdjson/pull/2891">#2891</a>.</p>
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="crossbeam">
+  <div class="proj-head">
+    <h2 id="crossbeam"><a href="https://github.com/crossbeam-rs/crossbeam">crossbeam</a></h2>
+    <div class="proj-meta"><span>Rust</span><span>lock-free concurrency</span></div>
+  </div>
+  <p class="proj-about">Lock-free channels, queues, deques and epoch-based memory reclamation for Rust.</p>
+  <ul class="log">
+    <li>
+      <span class="chip open">in review</span>
+      <a class="num" href="https://github.com/crossbeam-rs/crossbeam/pull/1331">#1331</a>
+      <span class="title">epoch: Run the incremental test under crossbeam_sanitize</span>
+      <span class="date">2026-09-28</span>
+      <p class="note">For <span class="tag">#662</span>. A collector test was skipped in sanitizer builds with a note blaming the wrong cause. The real cause is that the collector drains every expired bag in one call under sanitize; this was confirmed by experiment, and the test now runs there. Checked with Miri and loom.</p>
     </li>
   </ul>
 </section>
@@ -215,11 +249,11 @@ footer{font-size:.85rem;color:var(--muted);padding-top:20px;border-top:1px solid
   <dl class="timeline">
     <dt>Feb 2025</dt><dd>First contribution to iceoryx2.</dd>
     <dt>Jul–Aug 2026</dt><dd>Five iceoryx2 pull requests merged within a week, plus issue triage and the C++ vector investigation.</dd>
-    <dt>Sep 2026</dt><dd>Moved into LLVM libc++ and CCXT.</dd>
+    <dt>Sep 2026</dt><dd>Moved into LLVM libc++, CCXT, simdjson and crossbeam.</dd>
   </dl>
 </section>
 
-<footer>Status as of 23 September 2026. Pull requests shown as in review may change after that date.</footer>
+<footer>Status as of 1 October 2026. Pull requests shown as in review may change after that date.</footer>
 
 </div>
 
