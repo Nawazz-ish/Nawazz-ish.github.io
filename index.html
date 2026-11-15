@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nawaz's Upstream Work</title>
-<meta name="description" content="Open-source contributions to Eclipse iceoryx2, LLVM libc++, simdjson, crossbeam and CCXT, with every pull request linked.">
+<meta name="description" content="Open-source contributions to Eclipse iceoryx2, LLVM libc++, NautilusTrader, simdjson, crossbeam and CCXT, with every pull request linked.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nawaz's Upstream Work">
-<meta property="og:description" content="Open-source contributions to Eclipse iceoryx2, LLVM libc++, simdjson, crossbeam and CCXT, with every pull request linked.">
+<meta property="og:description" content="Open-source contributions to Eclipse iceoryx2, LLVM libc++, NautilusTrader, simdjson, crossbeam and CCXT, with every pull request linked.">
 <meta property="og:url" content="https://nawazz-ish.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128256;</text></svg>">
@@ -94,12 +94,12 @@ footer{font-size:.85rem;color:var(--muted);padding-top:20px;border-top:1px solid
 <header>
   <p class="handle mono"><a href="https://github.com/Nawazz-ish">github.com/Nawazz-ish</a></p>
   <h1>Nawaz's upstream work</h1>
-  <p class="lede">Contributions to five open-source projects: a Rust shared-memory IPC framework under the Eclipse Foundation, the C++ standard library that ships with LLVM, a SIMD JSON parser, a Rust lock-free concurrency library, and a widely used crypto-exchange trading library. Every item links to the pull request or issue it describes.</p>
+  <p class="lede">Contributions to six open-source projects: a Rust shared-memory IPC framework under the Eclipse Foundation, the C++ standard library that ships with LLVM, a Rust trading platform, a SIMD JSON parser, a Rust lock-free concurrency library, and a widely used crypto-exchange trading library. Every item links to the pull request or issue it describes.</p>
   <div class="tally" aria-label="Summary">
-    <span><b>13</b>pull requests</span>
-    <span><b>8</b>landed</span>
+    <span><b>14</b>pull requests</span>
+    <span><b>9</b>landed</span>
     <span><b>2</b>in review</span>
-    <span><b>5</b>projects</span>
+    <span><b>6</b>projects</span>
     <span><b>Rust · C++ · TypeScript</b></span>
   </div>
 </header>
@@ -186,6 +186,23 @@ footer{font-size:.85rem;color:var(--muted);padding-top:20px;border-top:1px solid
   </ul>
 </section>
 
+<section aria-labelledby="nautilus">
+  <div class="proj-head">
+    <h2 id="nautilus"><a href="https://github.com/nautechsystems/nautilus_trader">NautilusTrader</a></h2>
+    <div class="proj-meta"><span>Rust</span><span>algorithmic trading platform</span></div>
+  </div>
+  <p class="proj-about">A high-performance, event-driven trading platform with a Rust core, used for backtesting and live trading.</p>
+  <ul class="log">
+    <li>
+      <span class="chip landed">merged</span>
+      <a class="num" href="https://github.com/nautechsystems/nautilus_trader/pull/5613">#5613</a>
+      <span class="title">Add Coinbase order book synchronization and recovery</span>
+      <span class="date">2026-11-14</span>
+      <p class="note">Resolves <a href="https://github.com/nautechsystems/nautilus_trader/issues/5100">#5100</a>, agreed with the maintainer before starting. Coinbase numbers every WebSocket envelope with one counter per connection, so a lost frame could leave Level 2 books silently wrong. The adapter now detects the gap, stops every affected book, and recovers each one with an unsubscribe and subscribe pair on the shared <span class="mono">BookSync</span> recovery machinery. Tested against a captured venue feed, with planted regressions, and with a new live stress harness that injects dropped, held and rewritten frames and checks every book against an independent reconstruction.</p>
+    </li>
+  </ul>
+</section>
+
 <section aria-labelledby="simdjson">
   <div class="proj-head">
     <h2 id="simdjson"><a href="https://github.com/simdjson/simdjson">simdjson</a></h2>
@@ -250,10 +267,11 @@ footer{font-size:.85rem;color:var(--muted);padding-top:20px;border-top:1px solid
     <dt>Feb 2025</dt><dd>First contribution to iceoryx2.</dd>
     <dt>Jul–Aug 2026</dt><dd>Five iceoryx2 pull requests merged within a week, plus issue triage and the C++ vector investigation.</dd>
     <dt>Sep 2026</dt><dd>Moved into LLVM libc++, CCXT, simdjson and crossbeam.</dd>
+    <dt>Nov 2026</dt><dd>Coinbase order book recovery merged into NautilusTrader.</dd>
   </dl>
 </section>
 
-<footer>Status as of 1 October 2026. Pull requests shown as in review may change after that date.</footer>
+<footer>Status as of 15 November 2026. Pull requests shown as in review may change after that date.</footer>
 
 </div>
 
