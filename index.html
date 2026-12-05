@@ -97,8 +97,8 @@ footer{font-size:.85rem;color:var(--muted);padding-top:20px;border-top:1px solid
   <p class="lede">Contributions to six open-source projects: a Rust shared-memory IPC framework under the Eclipse Foundation, the C++ standard library that ships with LLVM, a Rust trading platform, a SIMD JSON parser, a Rust lock-free concurrency library, and a widely used crypto-exchange trading library. Every item links to the pull request or issue it describes.</p>
   <div class="tally" aria-label="Summary">
     <span><b>14</b>pull requests</span>
-    <span><b>9</b>landed</span>
-    <span><b>2</b>in review</span>
+    <span><b>10</b>landed</span>
+    <span><b>1</b>in review</span>
     <span><b>6</b>projects</span>
     <span><b>Rust · C++ · TypeScript</b></span>
   </div>
@@ -177,11 +177,11 @@ footer{font-size:.85rem;color:var(--muted);padding-top:20px;border-top:1px solid
   <p class="proj-about">The standard library that ships with Clang and on every Apple platform.</p>
   <ul class="log">
     <li>
-      <span class="chip open">in review</span>
+      <span class="chip landed">merged</span>
       <a class="num" href="https://github.com/llvm/llvm-project/pull/220481">#220481</a>
       <span class="title">[libc++][ranges] LWG4121: <span class="mono">ranges::to</span> and associative containers</span>
-      <span class="date">2026-09-02</span>
-      <p class="note">Implements a defect resolution adopted by the C++ committee in June 2026: <span class="mono">ranges::to</span> now uses <span class="mono">emplace_hint</span> where it used <span class="mono">emplace(c.end(), x)</span>. The test was written to fail before the fix. CI surfaced a GCC 16 <span class="mono">-Wsign-compare</span> error that Clang doesn't report, which was reproduced locally and fixed. Review feedback from two libc++ contributors has been addressed.</p>
+      <span class="date">2026-11-20</span>
+      <p class="note">Implements a defect resolution adopted by the C++ committee in June 2026: <span class="mono">ranges::to</span> now uses <span class="mono">emplace_hint</span> where it used <span class="mono">emplace(c.end(), x)</span>. The test was written to fail before the fix. CI surfaced a GCC 16 <span class="mono">-Wsign-compare</span> error that Clang doesn't report, which was reproduced locally and fixed. Merged after review from two libc++ contributors.</p>
     </li>
   </ul>
 </section>
@@ -267,11 +267,11 @@ footer{font-size:.85rem;color:var(--muted);padding-top:20px;border-top:1px solid
     <dt>Feb 2025</dt><dd>First contribution to iceoryx2.</dd>
     <dt>Jul–Aug 2026</dt><dd>Five iceoryx2 pull requests merged within a week, plus issue triage and the C++ vector investigation.</dd>
     <dt>Sep 2026</dt><dd>Moved into LLVM libc++, CCXT, simdjson and crossbeam.</dd>
-    <dt>Nov 2026</dt><dd>Coinbase order book recovery merged into NautilusTrader.</dd>
+    <dt>Nov 2026</dt><dd>Coinbase order book recovery merged into NautilusTrader, and LWG4121 merged into LLVM libc++.</dd>
   </dl>
 </section>
 
-<footer>Status as of 15 November 2026. Pull requests shown as in review may change after that date.</footer>
+<footer>Status as of 5 December 2026. Pull requests shown as in review may change after that date.</footer>
 
 </div>
 
